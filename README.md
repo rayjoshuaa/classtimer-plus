@@ -1,109 +1,81 @@
-# ClassTimer+ — v2.1.5 (shadcn/ui rebuild)
+# ClassTimer+
 
-A free, big-screen classroom countdown timer. No sign-up; the chosen time is
-stored in the browser (`localStorage` key `classtimer_total`) and the app
-builds to a fully static site.
+**A big, calm countdown timer for your classroom screen.**
 
-This is the **shadcn/ui rebuild** of ClassTimer+ (v2.0.0, icon update in
-v2.1.5). The previous vanilla build (v1.9.1) still lives in
-`../classtimer-plus/` and is not touched by this project.
+### ▶ Open ClassTimer+ here: https://classtimer-plus.pages.dev
 
-**Icon:** the black & white Teacher Tools icon set lives in `../icons-bw/`.
-ClassTimer+ uses the `timer` icon as `public/icon.svg` — its favicon and the
-brand mark above the app title.
+![ClassTimer+ on a classroom screen](docs/screenshot.png)
 
-## Stack
+## What is ClassTimer+?
 
-- React 19 + Vite 8 + TypeScript
-- Tailwind CSS **v4** (via `@tailwindcss/vite`)
-- shadcn/ui — `radix-nova` style, `neutral` base colour, CSS variables,
-  `lucide` icons (see `components.json`)
-- lucide-react icons
+ClassTimer+ is a free countdown timer made for teachers. Put it on your
+projector, smart board, TV or laptop and the whole class can see how much
+time is left, without the stress of a loud alarm clock.
 
-Setup was done the standard shadcn way for an existing Vite project:
-Tailwind v4 and the `@/` import alias were configured first (per the official
-shadcn Vite installation docs), then:
+It runs in your web browser. There is nothing to install and no account
+to create. Open the link, pick a time, press Start. That is all.
 
-```bash
-npx shadcn@latest init -b radix -p nova --no-monorepo -y
-npx shadcn@latest add button card badge input label switch dialog tooltip kbd separator progress toggle-group button-group -y
-```
+## How to use it
 
-Note: the shadcn CLI wrote the generated files into a literal `@/` folder in
-the project root instead of resolving the alias to `src/`. The generated
-component files were moved **verbatim, unmodified** into
-`src/components/ui/` (and `src/lib/utils.ts`). No component source was
-hand-written or altered.
+1. **Open the link** above on the computer connected to your classroom
+   screen.
+2. **Pick a time.** Tap one of the ready-made times (1, 2, 3, 5, 10, 15,
+   20 or 30 minutes), or type your own minutes and seconds under
+   **Custom** and press **Set**.
+3. **Press Start.** The big numbers count down where everyone can see
+   them.
+4. **Adjust while it runs.** Use **+ 1 min** or **− 1 min** if the class
+   needs more or less time. **Pause** holds the timer, **Reset** brings
+   it back to the start.
+5. **Go full screen.** Press the full screen button in the top right
+   corner (or the **F** key) so the timer fills the whole screen.
 
-## shadcn/ui components used
+When time runs out, a gentle chime sounds and the timer can keep
+counting up in overtime, so students can wrap up calmly instead of
+stopping in a panic.
 
-Every UI element in the app is one of these official components from
-`src/components/ui/`:
+## Things teachers like about it
 
-- **Button** — Start/Pause/Resume, Reset, Set, +1 min / −1 min, fullscreen,
-  how-to trigger, footer portfolio link (`asChild`)
-- **ButtonGroup** — the −1 min / +1 min adjust controls
-- **Card** (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`,
-  `CardFooter`) — the timer panel and its sections
-- **Badge** — "Teacher Tools" eyebrow and the stage indicator
-  (Ready / On track / Halfway there / Almost done / Paused / Time's up,
-  using the `default`, `secondary`, `outline` and `destructive` variants)
-- **Input** — custom minutes and custom seconds
-- **Label** — Time, Adjust, custom minute/second fields, and both switches
-- **Switch** — gentle chime at zero (default on), count overtime (default on)
-- **Dialog** (`DialogTrigger`, `DialogContent`, `DialogHeader`,
-  `DialogTitle`, `DialogDescription`) — How to use
-- **Tooltip** (`TooltipProvider`, `Tooltip`, `TooltipTrigger`,
-  `TooltipContent`) — fullscreen button tooltip
-- **Kbd** — keyboard shortcuts in the footer and the How to use dialog
-- **Separator** — section dividers inside the card
-- **Progress** — stage/time-remaining progress (replaces the v1.9.1 SVG ring;
-  shadcn/ui has no ring component, and no custom SVG ring was built)
-- **ToggleGroup / ToggleGroupItem** — the 1, 2, 3, 5, 10, 15, 20, 30 min
-  presets (plus the `toggle` component the CLI installs as its dependency)
+- **Big, clear numbers** that students can read from the back of the
+  room
+- **Colour warnings:** the numbers turn orange when half the time is
+  gone, and red in the last 10 seconds, so students can pace themselves
+  without being told
+- **A soft chime, not a harsh alarm,** and you can turn the sound off
+  with one switch
+- **Overtime counting** you can switch off if you prefer the timer to
+  stop at zero
+- **It remembers your last time,** so your usual 5 or 10 minutes is
+  ready when you open it again
+- **Works on any device** with a web browser: Windows, Mac, Chromebook,
+  iPad, smart boards and TVs
 
-Layout is Tailwind utility classes only, and the countdown time itself is
-plain text inside the Card. There is no custom colour palette, no
-glassmorphism, and no custom CSS UI: `src/index.css` is the file generated by
-`shadcn init` (shadcn theme tokens, Geist font as shipped by the preset).
+## Keyboard shortcuts
 
-## Features (carried over from v1.9.1)
+| Key | What it does |
+| --- | --- |
+| `Space` | Start or pause |
+| `+` / `−` | Add or take away one minute |
+| `R` | Reset |
+| `F` | Full screen |
 
-- Presets 1, 2, 3, 5, 10, 15, 20, 30 min (default 5 min), custom minutes +
-  seconds with Set (fields clear after Set; empty input shows
-  "Enter minutes or seconds first" and focuses the minutes field)
-- Start / Pause / Resume, Reset, +1 min / −1 min (works running or paused;
-  −1 min on an untouched timer reduces the total)
-- Stages: more than 50% left = On track, more than 20% = Halfway there,
-  otherwise Almost done; at zero = Time's up
-- Gentle WebAudio chime at zero (523.25 / 659.25 / 783.99 Hz sine notes,
-  staggered 0.22 s), with a sound switch (default on)
-- Overtime switch (default on): counts up `+MM:SS` after zero with
-  "Overtime — wrap up and finish up"; off stops at 00:00
-- Fullscreen button, How to use dialog
-- Keyboard: `Space` start/pause (not while typing in an input or when a
-  button is focused), `+` / `−` one minute, `R` reset, `F` fullscreen
-- Tab title updates to `ClassTimer+ | MM:SS` while the timer is active,
-  sr-only `aria-live` announcements, footer
-  "© 2026 Ray Joshua. All rights reserved." linking to the portfolio
+## Ideas for your classroom
 
-## Run and build
+- Timed silent reading or writing starts
+- Group work and station rotations
+- Quiz and test time, with the colour warnings as a quiet signal
+- Clean-up time and transitions between activities
+- Games, debates and presentations with a fair time limit
 
-```bash
-npm install
-npm run dev      # local development
-npm run build    # type-check (tsc -b) + production build into dist/
-npm run preview  # preview the production build
-```
+## Good to know
 
-## Cloudflare Pages settings (not deployed yet)
+- **Free to use** for any teacher, school or classroom
+- **No sign-up,** no downloads, no ads
+- **No student data** is collected. Your chosen time is saved only in
+  your own browser
 
-- Framework preset: **Vite**
-- Build command: `npm run build`
-- Build output directory: `dist`
-- No environment variables or server functions are needed — the output is
-  fully static.
+---
 
-## Version
-
-v2.1.5 — see `CHANGELOG.md`.
+Made by **Ray Joshua**, an ICT and Robotics teacher in Bangkok, as part
+of a set of free Teacher Tools.
+More about the maker: https://rayjoshuaa-portfolio.pages.dev

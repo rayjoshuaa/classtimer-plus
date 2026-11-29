@@ -1,5 +1,13 @@
 # Changelog
 
+## Documentation — 2026-11-29
+
+- README.md is now a teacher-facing guide: what ClassTimer+ is, the live
+  link, a screenshot of the app (docs/screenshot.png) and step-by-step
+  how-to instructions written for teachers, not developers.
+- The technical build notes moved to docs/DEVELOPMENT.md.
+- No app changes; still v2.1.5.
+
 ## v2.1.5 — Custom label, bold section titles, digit colours
 
 - The Custom minutes and Custom seconds fields now share one
