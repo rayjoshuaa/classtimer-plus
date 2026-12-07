@@ -7,10 +7,8 @@ import { ButtonGroup } from "@/components/ui/button-group"
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card"
 import {
   Dialog,
@@ -330,13 +328,7 @@ export default function App() {
         <main className="flex w-full min-h-0 flex-1 justify-center pt-3">
           <Card className="flex h-full w-full max-w-4xl flex-col gap-2 py-3">
             <CardHeader>
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <CardTitle>Countdown</CardTitle>
-                  <CardDescription className="[@media(max-height:720px)]:hidden">
-                    Pick a preset or set a custom time, then press Start.
-                  </CardDescription>
-                </div>
+              <div className="flex items-start justify-end gap-4">
                 <div className="flex items-center gap-2">
                   <Dialog>
                     <DialogTrigger asChild>
