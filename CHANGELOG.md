@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.1.6 — card title removed
+
+- Removed the title block at the top-left of the card (Ray's request,
+  applied to all apps): the app name above the card already says it.
+  The how-to and fullscreen buttons stay at the top-right.
+- No other changes.
+
 ## Documentation — 2026-11-29
 
 - README.md is now a teacher-facing guide: what ClassTimer+ is, the live
