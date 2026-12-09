@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.1.9 — standard spacing pass
+
+- Applied the standard spacing scale (Ray's rule, applied to all apps):
+  a control and its own label sit 8px apart, buttons in one group 12px,
+  separate groups on the same row 24px, and every section title uses the
+  same gap to the content under it (12px, or 8px on short windows).
+- The separator lines now sit in the middle of the space between
+  sections, so the rendered space above and below each line is equal.
+  Before, each line hugged the section below it (about 25px of space
+  above the line, 2px below, on a 695px-high window).
+- Fixes: the preset time buttons now sit 12px apart (was 8px), and the
+  Custom label-to-inputs gap now matches the Time and Adjust sections.
+- No behaviour changes. The no-clipping check still passes at
+  1536×695, 1536×640 and 1280×600, and tall windows keep their look.
+
 ## v2.1.8 — no clipping on short windows
 
 - Fixed the Sound/Overtime switches row being clipped inside the card on
