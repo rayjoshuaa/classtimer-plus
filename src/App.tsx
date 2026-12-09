@@ -313,18 +313,18 @@ export default function App() {
   return (
     <TooltipProvider>
       <Toaster position="bottom-right" toastOptions={{ duration: 3500 }} />
-      <div className="flex h-svh flex-col items-center overflow-hidden bg-background px-4 py-3 text-foreground">
+      <div className="flex h-svh flex-col items-center overflow-hidden bg-background px-4 py-3 text-foreground [@media(max-height:640px)]:py-2">
         <header className="flex w-full max-w-4xl shrink-0 flex-col items-center gap-1 text-center">
           <Badge variant="secondary">Teacher Tools</Badge>
-          <h1 className="text-2xl font-bold tracking-tight">ClassTimer+</h1>
-          <p className="max-w-xl text-xs text-muted-foreground [@media(max-height:720px)]:hidden">
+          <h1 className="text-2xl font-bold tracking-tight [@media(max-height:768px)]:text-xl">ClassTimer+</h1>
+          <p className="max-w-xl text-xs text-muted-foreground [@media(max-height:768px)]:hidden">
             The calm countdown timer for your classroom screen — time the whole
             class can see, without the alarm-clock stress.
           </p>
         </header>
 
-        <main className="flex w-full min-h-0 flex-1 justify-center pt-3">
-          <Card className="flex h-full w-full max-w-4xl flex-col gap-2 py-3">
+        <main className="flex w-full min-h-0 flex-1 justify-center pt-3 [@media(max-height:640px)]:pt-2">
+          <Card className="flex h-full w-full max-w-4xl flex-col gap-2 py-3 [@media(max-height:640px)]:gap-1 [@media(max-height:640px)]:py-2">
             <CardHeader>
               <div className="flex items-start justify-end gap-4">
                 <div className="flex items-center gap-2">
@@ -391,34 +391,34 @@ export default function App() {
               </div>
             </CardHeader>
 
-            <CardContent className="flex min-h-0 flex-1 flex-col items-center gap-1 overflow-hidden">
+            <CardContent className="flex min-h-0 flex-1 flex-col items-center gap-1 overflow-hidden [@media(max-height:768px)]:gap-0.5">
               <Badge variant={badgeVariant} className="shrink-0">
                 {stageLabel}
               </Badge>
 
-              <div className="flex h-[clamp(3.5rem,15vmin,9.5rem)] shrink-0 items-center justify-center">
+              <div className="flex h-[clamp(3.5rem,15vmin,9.5rem)] shrink-0 items-center justify-center [@media(max-height:768px)]:h-[clamp(2.75rem,9vmin,9.5rem)]">
                 <span
-                  className={`max-w-full text-[clamp(3rem,14vmin,9rem)] leading-none font-bold tabular-nums tracking-tight transition-colors duration-500 ${digitColor}`}
+                  className={`max-w-full text-[clamp(3rem,14vmin,9rem)] leading-none font-bold tabular-nums tracking-tight transition-colors duration-500 [@media(max-height:768px)]:text-[clamp(2.5rem,8.5vmin,9rem)] ${digitColor}`}
                 >
                   {display}
                 </span>
               </div>
 
-              <p className="flex h-5 w-full shrink-0 items-center justify-center text-center text-sm whitespace-nowrap text-muted-foreground">
+              <p className="flex h-5 w-full shrink-0 items-center justify-center text-center text-sm whitespace-nowrap text-muted-foreground [@media(max-height:640px)]:h-4">
                 {shownFeedback || "\u00A0"}
               </p>
               <div className="sr-only" aria-live="polite">
                 {stageLabel}, {display}
               </div>
 
-              <Progress value={progressValue} className="h-3 w-full" aria-label="Time remaining" />
+              <Progress value={progressValue} className="h-3 w-full [@media(max-height:640px)]:h-2" aria-label="Time remaining" />
 
               <div className="min-h-0 flex-1" />
 
               <Separator />
 
-              <div className="flex w-full shrink-0 flex-col items-center gap-3">
-                <Label className="text-base font-semibold text-foreground">Time</Label>
+              <div className="flex w-full shrink-0 flex-col items-center gap-3 [@media(max-height:768px)]:gap-2">
+                <Label className="text-base font-semibold text-foreground [@media(max-height:768px)]:text-sm">Time</Label>
                 <ToggleGroup
                   type="single"
                   variant="outline"
@@ -430,14 +430,14 @@ export default function App() {
                   aria-label="Preset times"
                 >
                   {PRESETS.map((min) => (
-                    <ToggleGroupItem key={min} value={String(min)} className="px-4 py-1.5">
+                    <ToggleGroupItem key={min} value={String(min)} className="px-4 py-1.5 [@media(max-height:640px)]:py-0.5">
                       {min} min
                     </ToggleGroupItem>
                   ))}
                 </ToggleGroup>
 
                 <div className="flex flex-col items-center gap-2">
-                  <Label className="text-base font-semibold text-foreground">Custom</Label>
+                  <Label className="text-base font-semibold text-foreground [@media(max-height:768px)]:text-sm">Custom</Label>
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <Input
                       id="custom-min"
@@ -450,7 +450,7 @@ export default function App() {
                       inputMode="numeric"
                       value={customMin}
                       onChange={(e) => setCustomMin(e.target.value)}
-                      className="h-11 w-24 text-center"
+                      className="h-11 w-24 text-center [@media(max-height:768px)]:h-10"
                     />
                     <Input
                       id="custom-sec"
@@ -462,7 +462,7 @@ export default function App() {
                       inputMode="numeric"
                       value={customSec}
                       onChange={(e) => setCustomSec(e.target.value)}
-                      className="h-11 w-24 text-center"
+                      className="h-11 w-24 text-center [@media(max-height:768px)]:h-10"
                     />
                     <Button size="lg" variant="secondary" className="w-24" onClick={applyCustom}>
                       Set
@@ -475,24 +475,24 @@ export default function App() {
 
               <Separator />
 
-              <div className="flex shrink-0 flex-col items-center gap-3">
-                <Label className="text-base font-semibold text-foreground">Adjust</Label>
+              <div className="flex shrink-0 flex-col items-center gap-3 [@media(max-height:768px)]:gap-2">
+                <Label className="text-base font-semibold text-foreground [@media(max-height:768px)]:text-sm">Adjust</Label>
                 <ButtonGroup>
-                  <Button variant="outline" className="w-24" onClick={minusMinute} title="Take away one minute">
+                  <Button variant="outline" className="w-24 [@media(max-height:640px)]:h-8" onClick={minusMinute} title="Take away one minute">
                     <Minus /> 1 min
                   </Button>
-                  <Button variant="outline" className="w-24" onClick={addMinute} title="Add one minute">
+                  <Button variant="outline" className="w-24 [@media(max-height:640px)]:h-8" onClick={addMinute} title="Add one minute">
                     <Plus /> 1 min
                   </Button>
                 </ButtonGroup>
               </div>
 
               <div className="flex shrink-0 flex-wrap items-center justify-center gap-3">
-                <Button size="lg" className="w-36" onClick={toggleStartPause}>
+                <Button size="lg" className="w-36 [@media(max-height:640px)]:h-9" onClick={toggleStartPause}>
                   {running ? <Pause /> : <Play />}
                   {startLabel}
                 </Button>
-                <Button size="lg" variant="outline" className="w-32" onClick={() => setTotal(total)}>
+                <Button size="lg" variant="outline" className="w-32 [@media(max-height:640px)]:h-9" onClick={() => setTotal(total)}>
                   <RotateCcw /> Reset
                 </Button>
               </div>
@@ -514,7 +514,7 @@ export default function App() {
             </CardContent>
 
             <CardFooter className="flex flex-col items-center gap-3">
-              <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground">
+              <div className="flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground [@media(max-height:620px)]:hidden">
                 <span className="flex items-center gap-1.5">
                   <Kbd>Space</Kbd> Start / pause
                 </span>
@@ -532,7 +532,7 @@ export default function App() {
           </Card>
         </main>
 
-        <footer className="shrink-0 pt-3 text-center text-xs text-muted-foreground">
+        <footer className="shrink-0 pt-3 text-center text-xs text-muted-foreground [@media(max-height:640px)]:pt-2">
           © 2026{" "}
           <Button variant="link" size="sm" className="h-auto p-0 text-xs" asChild>
             <a href="https://rayjoshuaa-portfolio.pages.dev" target="_blank" rel="noopener noreferrer">
