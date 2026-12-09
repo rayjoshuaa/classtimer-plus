@@ -327,7 +327,7 @@ export default function App() {
           <Card className="flex h-full w-full max-w-4xl flex-col gap-2 py-3 [@media(max-height:640px)]:gap-1 [@media(max-height:640px)]:py-2">
             <CardHeader>
               <div className="flex items-start justify-end gap-4">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <Dialog>
                     <DialogTrigger asChild>
                       <Button variant="outline" size="icon" aria-label="How to use ClassTimer+">
@@ -417,11 +417,14 @@ export default function App() {
 
               <Separator />
 
+              <div className="min-h-0 flex-1" />
+
               <div className="flex w-full shrink-0 flex-col items-center gap-3 [@media(max-height:768px)]:gap-2">
                 <Label className="text-base font-semibold text-foreground [@media(max-height:768px)]:text-sm">Time</Label>
                 <ToggleGroup
                   type="single"
                   variant="outline"
+                  spacing={3}
                   className="flex-wrap justify-center"
                   value={presetValue}
                   onValueChange={(value) => {
@@ -436,7 +439,7 @@ export default function App() {
                   ))}
                 </ToggleGroup>
 
-                <div className="flex flex-col items-center gap-2">
+                <div className="flex flex-col items-center gap-3 [@media(max-height:768px)]:gap-2">
                   <Label className="text-base font-semibold text-foreground [@media(max-height:768px)]:text-sm">Custom</Label>
                   <div className="flex flex-wrap items-center justify-center gap-3">
                     <Input
@@ -475,6 +478,8 @@ export default function App() {
 
               <Separator />
 
+              <div className="min-h-0 flex-1" />
+
               <div className="flex shrink-0 flex-col items-center gap-3 [@media(max-height:768px)]:gap-2">
                 <Label className="text-base font-semibold text-foreground [@media(max-height:768px)]:text-sm">Adjust</Label>
                 <ButtonGroup>
@@ -500,6 +505,8 @@ export default function App() {
               <div className="min-h-0 flex-1" />
 
               <Separator />
+
+              <div className="min-h-0 flex-1" />
 
               <div className="flex shrink-0 flex-wrap items-center justify-center gap-6">
                 <div className="flex items-center gap-2">
