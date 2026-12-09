@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.1.7 — toasts for alerts
+
+- Alerts now use Sonner toasts in the bottom-right corner that disappear
+  on their own (Ray's rule, applied to all apps): pressing Set with an
+  empty custom time shows an error toast, "Enter minutes or seconds
+  first.", instead of a line under the timer.
+- No behaviour changes: timer, digit colours, sounds, shortcuts and
+  saved time all work as before.
+
 ## v2.1.6 — card title removed
 
 - Removed the title block at the top-left of the card (Ray's request,
