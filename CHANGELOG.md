@@ -1,5 +1,18 @@
 # Changelog
 
+## v2.1.8 — no clipping on short windows
+
+- Fixed the Sound/Overtime switches row being clipped inside the card on
+  short windows (only its top edge showed). The card now compacts in
+  height tiers: at window heights of 768px and under, the header
+  description hides, the digits and section spacing shrink; at 640px and
+  under, paddings, the progress bar and button heights shrink a step
+  more; at 620px and under, the keyboard-hints row in the card footer
+  hides. Everything stays fully visible down to 600px-high windows, and
+  tall windows (900px) look exactly as before.
+- No behaviour changes: timer, digit colours, sounds, shortcuts, toasts
+  and saved time all work as before.
+
 ## v2.1.7 — toasts for alerts
 
 - Alerts now use Sonner toasts in the bottom-right corner that disappear
