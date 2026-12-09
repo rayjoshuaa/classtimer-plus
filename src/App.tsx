@@ -23,6 +23,7 @@ import { Kbd } from "@/components/ui/kbd"
 import { Label } from "@/components/ui/label"
 import { Progress } from "@/components/ui/progress"
 import { Separator } from "@/components/ui/separator"
+import { Toaster } from "@/components/ui/sonner"
 import { Switch } from "@/components/ui/switch"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import {
@@ -31,6 +32,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { toast } from "sonner"
 
 const PRESETS = [1, 2, 3, 5, 10, 15, 20, 30]
 
@@ -60,7 +62,6 @@ export default function App() {
   const [overtimeOn, setOvertimeOn] = useState(true)
   const [customMin, setCustomMin] = useState("")
   const [customSec, setCustomSec] = useState("")
-  const [feedback, setFeedback] = useState("")
 
   const endAtRef = useRef(0)
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -135,7 +136,6 @@ export default function App() {
       setTotalState(clamped)
       totalRef.current = clamped
       setRemaining(clamped)
-      setFeedback("")
       try {
         localStorage.setItem("classtimer_total", String(clamped))
       } catch {
@@ -155,7 +155,6 @@ export default function App() {
       rem = totalRef.current
       setRemaining(rem)
     }
-    setFeedback("")
     runningRef.current = true
     setRunning(true)
     endAtRef.current = Date.now() + rem * 1000
@@ -184,7 +183,6 @@ export default function App() {
   }, [pause, start])
 
   const addMinute = useCallback(() => {
-    setFeedback("")
     if (finishedRef.current) {
       finishedRef.current = false
       setFinished(false)
@@ -200,7 +198,6 @@ export default function App() {
 
   const minusMinute = useCallback(() => {
     if (finishedRef.current) return
-    setFeedback("")
     // Untouched timer (not running, remaining === total): shrink the total,
     // exactly as v1.9.1 did.
     if (!running && remaining === total) {
@@ -226,7 +223,7 @@ export default function App() {
       setCustomMin("")
       setCustomSec("")
     } else {
-      setFeedback("Enter minutes or seconds first")
+      toast.error("Enter minutes or seconds first.", { duration: 6000 })
       minInputRef.current?.focus()
     }
   }, [customMin, customSec, setTotal])
@@ -283,7 +280,7 @@ export default function App() {
       : remaining === total
         ? ""
         : "Paused — press Start to continue"
-  const shownFeedback = feedback || derivedFeedback
+  const shownFeedback = derivedFeedback
   const badgeVariant =
     stageLabel === "Time's up" || stageLabel === "Almost done"
       ? "destructive"
@@ -315,6 +312,7 @@ export default function App() {
 
   return (
     <TooltipProvider>
+      <Toaster position="bottom-right" toastOptions={{ duration: 3500 }} />
       <div className="flex h-svh flex-col items-center overflow-hidden bg-background px-4 py-3 text-foreground">
         <header className="flex w-full max-w-4xl shrink-0 flex-col items-center gap-1 text-center">
           <Badge variant="secondary">Teacher Tools</Badge>
